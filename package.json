@@ -1,0 +1,51 @@
+{
+  "name": "youtube-transcript-suprsonic",
+  "version": "0.1.0",
+  "description": "Drop-in replacement for youtube-transcript and youtube-transcript-plus that works on Vercel, AWS Lambda, Docker, and cloud servers without proxies or cookies, powered by Suprsonic ($2/1,000, 0 when a video has no captions).",
+  "license": "MIT",
+  "main": "./index.cjs",
+  "module": "./index.mjs",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.mjs",
+      "require": "./index.cjs"
+    }
+  },
+  "files": [
+    "index.cjs",
+    "index.mjs",
+    "index.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test tests/transcript.test.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "homepage": "https://suprsonic.ai/youtube-transcript?utm_source=youtube-transcript-js&utm_medium=npm",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/founden-bot/youtube-transcript-suprsonic.git"
+  },
+  "bugs": {
+    "url": "https://github.com/founden-bot/youtube-transcript-suprsonic/issues",
+    "email": "support@suprsonic.ai"
+  },
+  "keywords": [
+    "youtube-transcript",
+    "youtube-transcript-plus",
+    "youtube-captions",
+    "youtube-subtitles",
+    "tiktok-transcript",
+    "transcript",
+    "subtitles",
+    "vercel",
+    "aws-lambda",
+    "nextjs",
+    "suprsonic"
+  ]
+}
