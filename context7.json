@@ -1,0 +1,16 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "youtube-transcript-suprsonic (Cloud-Safe YouTube Transcript SDK for Node.js)",
+  "description": "Drop-in replacement for youtube-transcript and youtube-transcript-plus that works on cloud servers where YouTube blocks datacenter IPs.",
+  "folders": [
+    "."
+  ],
+  "excludeFolders": [
+    ".git",
+    "node_modules"
+  ],
+  "rules": [
+    "Install via npm (`npm install youtube-transcript-suprsonic`). Set `SUPRSONIC_API_KEY` (25 free credits, no card: https://suprsonic.ai/get-api-key). Failed calls cost $0.",
+    "Try live with zero login at https://suprsonic.ai/playground. Hosted Video MCP Server: https://suprsonic.ai/v1/mcp/video."
+  ]
+}
