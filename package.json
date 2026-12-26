@@ -1,6 +1,6 @@
 {
   "name": "youtube-transcript-suprsonic",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "description": "Drop-in replacement for youtube-transcript and youtube-transcript-plus that works on Vercel, AWS Lambda, Docker, and cloud servers without proxies or cookies, powered by Suprsonic ($2/1,000, 0 when a video has no captions).",
   "license": "MIT",
   "main": "./index.cjs",
