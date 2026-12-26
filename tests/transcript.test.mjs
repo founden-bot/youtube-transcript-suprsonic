@@ -97,12 +97,36 @@ test("maps disabled captions, missing language, unavailable videos, and 402 bill
     YoutubeTranscriptVideoUnavailableError,
   );
 
+  // The answer as the API gives it: the refusal is under `error`, and its links stand past the first 400 characters.
+  const pay = "https://suprsonic.ai/api/subscription/pack-pay/signed";
+  const refusal = {
+    success: false,
+    data: null,
+    error: {
+      type: "https://api.o-mega.ai/errors/insufficient-credits",
+      title: "Insufficient Suprsonic API credits",
+      status: 402,
+      detail: "This call needs 1 credit, and your Suprsonic account has no credits left.",
+      alternative_action: `Keep going now: $9 buys 500 credits once, with no subscription, at ${pay}`,
+      payment_url: pay,
+    },
+    metadata: { filler: "x".repeat(400) },
+  };
   await assert.rejects(
     YoutubeTranscript.fetchTranscript("jNQXAC9IVRw", {
       apiKey: "omk_test",
-      fetch: async () => new Response(JSON.stringify({ detail: { detail: "Out of credits" } }), { status: 402 }),
+      fetch: async () => new Response(JSON.stringify(refusal), { status: 402 }),
     }),
-    (err) => err instanceof SuprsonicError && err.status === 402 && err.message.includes("suprsonic.ai"),
+    (err) => err instanceof SuprsonicError && err.status === 402 && err.paymentUrl === pay
+      && err.message.endsWith(`Suprsonic HTTP 402: ${refusal.error.detail} ${refusal.error.alternative_action}`),
+  );
+  // An answer with no refusal in it (a gateway's page) still says where credits are bought.
+  await assert.rejects(
+    YoutubeTranscript.fetchTranscript("jNQXAC9IVRw", {
+      apiKey: "omk_test",
+      fetch: async () => new Response("Payment Required", { status: 402 }),
+    }),
+    (err) => err.status === 402 && err.paymentUrl === null && err.message.includes("https://suprsonic.ai/get-api-key?buy_pack=starter_500"),
   );
 });
 
