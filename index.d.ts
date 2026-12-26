@@ -33,7 +33,9 @@ export declare class YoutubeTranscriptNotAvailableLanguageError extends YoutubeT
 export declare class SuprsonicError extends YoutubeTranscriptError {
   readonly status?: number;
   readonly retryAfter: number | null;
-  constructor(message: string, status?: number, retryAfter?: number | null);
+  /** On a 402: the checkout that buys credits for this account, no sign-in needed. */
+  readonly paymentUrl: string | null;
+  constructor(message: string, status?: number, retryAfter?: number | null, paymentUrl?: string | null);
 }
 
 export interface TranscriptConfig {
