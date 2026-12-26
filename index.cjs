@@ -1,6 +1,21 @@
 "use strict";
 
-const VERSION = "0.1.0";
+const fs = require("node:fs");
+const os = require("node:os");
+const path = require("node:path");
+
+const VERSION = "0.1.2";
+
+function savedKey() {
+  try {
+    const root = (typeof process !== "undefined" && process.env && process.env.XDG_CONFIG_HOME
+      ? process.env.XDG_CONFIG_HOME.trim()
+      : "") || path.join(os.homedir(), ".config");
+    return fs.readFileSync(path.join(root, "suprsonic", "key"), "utf8").trim();
+  } catch {
+    return "";
+  }
+}
 const DEFAULT_BASE_URL = "https://suprsonic.ai";
 const VIDEO_ID_RE = /(?:v=|\/shorts\/|\/embed\/|\/live\/|youtu\.be\/)([A-Za-z0-9_-]{11})/;
 const BARE_ID_RE = /^[A-Za-z0-9_-]{11}$/;
@@ -108,10 +123,11 @@ async function fetchTranscript(videoId, config = {}) {
     config.apiKey ||
     (typeof process !== "undefined" && process.env && process.env.SUPRSONIC_API_KEY
       ? process.env.SUPRSONIC_API_KEY.trim()
-      : "");
+      : "") ||
+    savedKey();
   if (!apiKey) {
     throw new SuprsonicError(
-      "Set SUPRSONIC_API_KEY (or pass config.apiKey). Get a free key with 25 credits (no card) at https://suprsonic.ai/get-api-key?utm_source=youtube-transcript-js&utm_medium=sdk",
+      "Run `npx suprsonic-ai-sdk login` or `uvx suprsonic login` (saves ~/.config/suprsonic/key), set SUPRSONIC_API_KEY, or pass config.apiKey. Get a free key with 25 credits (no card) at https://suprsonic.ai/get-api-key?utm_source=youtube-transcript-js&utm_medium=sdk",
       401
     );
   }
