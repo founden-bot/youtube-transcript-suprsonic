@@ -4,7 +4,7 @@ const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
 
-const VERSION = "0.1.2";
+const VERSION = "0.1.3";
 
 function savedKey() {
   try {
@@ -66,10 +66,11 @@ class YoutubeTranscriptNotAvailableLanguageError extends YoutubeTranscriptError 
 }
 
 class SuprsonicError extends YoutubeTranscriptError {
-  constructor(message, status, retryAfter) {
+  constructor(message, status, retryAfter, paymentUrl) {
     super(message);
     this.status = status;
     this.retryAfter = retryAfter ?? null;
+    this.paymentUrl = paymentUrl ?? null;
   }
 }
 
@@ -170,20 +171,24 @@ async function fetchTranscript(videoId, config = {}) {
   if (!resp.ok) {
     let detailMsg = rawText.slice(0, 400);
     let retryAfter = null;
-    const detail = body && typeof body === "object" ? body.detail : null;
+    let paymentUrl = null;
+    // The API answers a refusal as { error: {...} }. Until 0.1.3 only `detail` was read, so the message was the first 400
+    // characters of raw JSON and lost the link that buys credits.
+    const detail = body && typeof body === "object" ? body.error || body.detail : null;
     if (detail && typeof detail === "object") {
       detailMsg = [detail.detail || detail.title || "", detail.alternative_action || ""]
         .filter(Boolean)
         .join(" ")
         .trim() || detailMsg;
       if (typeof detail.retry_after_seconds === "number") retryAfter = detail.retry_after_seconds;
+      if (typeof detail.payment_url === "string") paymentUrl = detail.payment_url;
     } else if (typeof detail === "string") {
       detailMsg = detail;
     }
     if (resp.status === 402 && !detailMsg.includes("suprsonic.ai")) {
       detailMsg = `${detailMsg} Add 500 credits for $9 or a $25 balance ($2 / 1,000 captions) at https://suprsonic.ai/get-api-key?buy_pack=starter_500&utm_source=youtube-transcript-js`.trim();
     }
-    throw new SuprsonicError(`Suprsonic HTTP ${resp.status}: ${detailMsg}`, resp.status, retryAfter);
+    throw new SuprsonicError(`Suprsonic HTTP ${resp.status}: ${detailMsg}`, resp.status, retryAfter, paymentUrl);
   }
 
   if (!body || !body.success || !body.data) {
