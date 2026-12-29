@@ -18,9 +18,18 @@ const lines = await YoutubeTranscript.fetchTranscript("jNQXAC9IVRw", { lang: "en
 // [{ text: "All right, so here we are", offset: 1.2, duration: 2.5, lang: "en" }, ...]
 ```
 
-Also supports `youtube-transcript-plus`'s top-level `fetchTranscript(videoId, { lang, videoDetails: true })`, CommonJS (`require`), TypeScript types, and full YouTube or TikTok URLs. Zero dependencies, Node 18+ / Edge `fetch`.
+Everything `youtube-transcript-plus` 2.x exports is here too, under the same names: `fetchTranscript(videoId, { lang, videoDetails: true })`, `listLanguages`, `toSRT`, `toVTT`, `toPlainText`, `InMemoryCache`, `FsCache`, `new YoutubeTranscript({ lang })` and its errors.
 
-Captions are read through [Suprsonic's video-info API](https://suprsonic.ai/apis/video-info?utm_source=youtube-transcript-js&utm_medium=readme) (**1 credit per video, 0 credits when a video has no captions**, or **$2 per 1,000 videos** from a non-expiring prepaid balance). Try a YouTube or TikTok link in your browser without an account (with instant SRT, VTT, and TXT download) at [suprsonic.ai/youtube-transcript](https://suprsonic.ai/youtube-transcript?utm_source=youtube-transcript-js&utm_medium=readme) or [suprsonic.ai/tiktok-transcript](https://suprsonic.ai/tiktok-transcript?utm_source=youtube-transcript-js&utm_medium=readme).
+```ts
+import { fetchTranscript, InMemoryCache, toSRT } from "youtube-transcript-suprsonic";
+
+const cache = new InMemoryCache(); // the same video asked for again is no second credit
+const srt = toSRT(await fetchTranscript("jNQXAC9IVRw", { cache }));
+```
+
+Works with `import` and `require`, with TypeScript types, and with full YouTube or TikTok URLs. No dependencies, and nothing of Node is loaded up front, so it also runs on Vercel Edge and Cloudflare Workers.
+
+Captions are read through [Suprsonic's video-info API](https://suprsonic.ai/apis/video-info?utm_source=youtube-transcript-js&utm_medium=readme) (**1 credit per video, 0 credits when a video has no captions**, or **$2 per 1,000 videos** from a prepaid balance). Try a YouTube or TikTok link in your browser without an account (with instant SRT, VTT, and TXT download) at [suprsonic.ai/youtube-transcript](https://suprsonic.ai/youtube-transcript?utm_source=youtube-transcript-js&utm_medium=readme) or [suprsonic.ai/tiktok-transcript](https://suprsonic.ai/tiktok-transcript?utm_source=youtube-transcript-js&utm_medium=readme).
 
 ## Install
 
@@ -29,7 +38,7 @@ npm install youtube-transcript-suprsonic
 export SUPRSONIC_API_KEY=omk_...
 ```
 
-A new key comes with 25 free credits (no card required): [get a key](https://suprsonic.ai/get-api-key?utm_source=youtube-transcript-js&utm_medium=readme). After that, 500 credits are $9 once (never expire), or a $25 prepaid balance bills $2 per 1,000 videos with captions.
+A new key comes with 25 free credits (no card required): [get a key](https://suprsonic.ai/get-api-key?utm_source=youtube-transcript-js&utm_medium=readme). After that, 500 credits are $9 once (valid for 12 months), or a $25 prepaid balance bills $2 per 1,000 videos with captions.
 
 ## Why cloud servers fail (measured)
 
@@ -60,12 +69,9 @@ For a whole YouTube channel, playlist, or TikTok account as one file, use [suprs
 
 MIT. Made by [Suprsonic](https://suprsonic.ai/?utm_source=youtube-transcript-js&utm_medium=readme). Not affiliated with YouTube, TikTok, or the maintainers of `youtube-transcript`.
 
-## Live Browser Tools, 17 Agent Skills & Workflow Templates (Suprsonic)
+## Try Live (Zero Login), Hosted Video MCP & Pricing
 
-Test every capability interactively in the browser or drop straight into Claude Code, Cursor, n8n, Make.com, or keyless x402 / Stripe MPP:
-
-- **All 28 Unified APIs & Free API Key (25 credits, no card):** [suprsonic.ai/apis](https://suprsonic.ai/apis) · [suprsonic.ai/get-api-key](https://suprsonic.ai/get-api-key)
-- **Live Browser Tools (CSV/JSON export, $0 on failures):** [Deep Research](https://suprsonic.ai/deep-research) · [Structured JSON Extractor](https://suprsonic.ai/json-extractor) · [File Converter (17 formats)](https://suprsonic.ai/file-converter) · [People Enrichment](https://suprsonic.ai/people-enrichment) · [Company Enrichment](https://suprsonic.ai/company-enrichment) · [Google Maps Scraper](https://suprsonic.ai/google-maps-scraper) · [Invoice OCR](https://suprsonic.ai/invoice-parser) · [Background Remover](https://suprsonic.ai/background-remover) · [Text to Speech](https://suprsonic.ai/text-to-speech) · [AI Image Generator](https://suprsonic.ai/ai-image-generator) · [Sound Effects](https://suprsonic.ai/sound-effects-generator) · [Domain Checker](https://suprsonic.ai/domain-checker)
-- **17 Ready-to-Use Agent Skills (Claude Code / Cursor / Codex):** [github.com/founden-bot/suprsonic-skills](https://github.com/founden-bot/suprsonic-skills)
-- **12 Importable n8n Workflow Templates & Verified Node (`n8n-nodes-suprsonic`):** [github.com/founden-bot/n8n-suprsonic-workflows](https://github.com/founden-bot/n8n-suprsonic-workflows) · [suprsonic.ai/integrations/n8n](https://suprsonic.ai/integrations/n8n)
-- **20+ Interactive Hugging Face Spaces:** [huggingface.co/suprsonic](https://huggingface.co/suprsonic)
+- **Zero-login browser playground:** [suprsonic.ai/playground](https://suprsonic.ai/playground?utm_source=youtube-transcript-suprsonic&utm_medium=npm)
+- **Hosted Video MCP Server (Claude Code, Cursor, Codex, OpenAI Agents):** `https://suprsonic.ai/v1/mcp/video` (full 29-tool server: `https://suprsonic.ai/v1/mcp`)
+- **9-Framework AI Agent Starter Cookbook:** [github.com/founden-bot/suprsonic-mcp-cookbook](https://github.com/founden-bot/suprsonic-mcp-cookbook)
+- **Pricing ($0 on failed downloads):** 25 free credits on email confirmation (no card) at [suprsonic.ai/get-api-key](https://suprsonic.ai/get-api-key?utm_source=youtube-transcript-suprsonic&utm_medium=npm), prepaid packs (valid for 12 months) from [$9 Starter Pack (500 credits)](https://suprsonic.ai/get-api-key?buy_pack=starter_500&utm_source=youtube-transcript-suprsonic&utm_medium=npm), Pro $29/mo (7-day / 300-credit free trial) at [suprsonic.ai/plans](https://suprsonic.ai/plans), or [$290 Pro Annual Pass (24,000 credits)](https://suprsonic.ai/get-api-key?buy_pack=annual_pro_290&utm_source=youtube-transcript-suprsonic&utm_medium=npm).
